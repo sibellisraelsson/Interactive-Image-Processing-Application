@@ -1,7 +1,7 @@
 #include "dtekv-lib.h"
 
 // Tillfällig avbrottshanterare
-void handle_interupt(unsigned cause) {
+void handle_interrupt(unsigned cause) {
     (void)cause;
 }
 
