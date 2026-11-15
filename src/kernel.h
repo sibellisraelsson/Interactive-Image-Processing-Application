@@ -3,14 +3,14 @@
 
 #include <stdint.h>
 
-void apply_kernel(
+void run_kernel(
     const uint8_t *input,
     uint8_t *output,
     int height,
     int width, 
     const int *kernel, 
     int kernel_size,
-    int divisor
+    int scale_factor
 );
 
 #endif

@@ -1,15 +1,19 @@
 #include "kernel.h"
 
-void apply_kernel(
+// Funktion för att applicera en kernel som förflyttar sig över
+// hela bilden och beräknar nya pixelvärden. 
+void run_kernel(
+
+    // Parametrar
     const uint8_t *input,
     uint8_t *output,
     int height,
     int width,
     const int *kernel,
     int kernel_size,
-    int divisor)
+    int scale_factor)
 {
-    if (divisor == 0) {
+    if (scale_factor == 0) {
         return;
     }
 
@@ -30,26 +34,26 @@ void apply_kernel(
 
             int sum = 0;
 
-            for (int ky = 0; ky < kernel_size; ky++)
+            for (int kernel_y = 0; kernel_y < kernel_size; kernel_y++)
             {
 
-                for (int kx = 0; kx < kernel_size; kx++)
+                for (int kernel_x = 0; kernel_x < kernel_size; kernel_x++)
                 {
 
-                    int x_pixel = x + kx - rad;
-                    int y_pixel = y + ky - rad;
+                    int x_pixel = x + kernel_x - rad;
+                    int y_pixel = y + kernel_y - rad;
 
-                    int pixel_index = y_pixel * width + x_pixel;
-                    int kernel_index = ky * kernel_size + kx;
+                    int input_index = y_pixel * width + x_pixel;
+                    int kernel_index = kernel_y * kernel_size + kernel_x;
 
-                    int pixel_value = input[pixel_index];
+                    int pixel_value = input[input_index];
                     int kernel_value = kernel[kernel_index];
 
                     sum += pixel_value * kernel_value;
                 }
             }
 
-            int result = sum / divisor;
+            int result = sum / scale_factor;
 
             if (result < 0)
             {
