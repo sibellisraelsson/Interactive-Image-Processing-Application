@@ -1,0 +1,13 @@
+#ifndef FILTER_H
+#define FILTER_H
+
+#include <stdint.h>
+
+void box_blur(const uint8_t *input, 
+    uint8_t *output, 
+    int height, 
+    int width,
+    int kernel_size
+);
+
+#endif
