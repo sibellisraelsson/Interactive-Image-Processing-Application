@@ -37,3 +37,30 @@ void sharpen(const uint8_t *input, uint8_t *output, int height, int width, int k
     
     run_kernel(input, output, height, width, sharpen_kernel, kernel_size, scale_factor);
 }
+
+void gaussian_blur(const uint8_t *input, uint8_t *output, int height, int width, int kernel_size) {
+
+    if (kernel_size == 3) {
+
+        const int gaussian_kernel[9] = {
+            1, 2, 1, 
+            2, 4, 2,
+            1, 2, 1
+        };
+
+        run_kernel(input, output, height, width, gaussian_kernel, 3, 16);
+
+    } else if (kernel_size == 5) {
+
+        const int gaussian_kernel[25] = {
+            1, 4, 6, 4, 1, 
+            4, 16, 24, 16, 4,
+            6, 24, 36, 24, 6,
+            4, 16, 24, 16, 4,
+            1, 4, 6, 4, 1
+        };
+
+        run_kernel(input, output, height, width, gaussian_kernel, 5, 256);
+    }
+
+}
