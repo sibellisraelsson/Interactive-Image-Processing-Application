@@ -5,27 +5,24 @@
 
 int main(void) {
 
-    uint8_t testArray[25] = {
-        10, 20, 30, 40, 50,
-        40, 100, 60, 76, 77,
-        70, 80, 90, 67, 67,
-        67, 84, 93, 74, 84,
-        47, 84, 72, 92, 74
-    };
+    uint8_t input[9] = {
+    100, 100, 100,
+    100, 100, 100,
+    100, 100, 100
+};
 
-    uint8_t outputArray[25] = {0};
+uint8_t output[9];
 
-        box_blur(testArray, outputArray, 5, 5, 5);
+sharpen(input, output, 3, 3, 3);
 
+printf("Mittenpixel: %u\n", (unsigned)output[4]);
 
-    printf("Mittenpixel: %u\n", (unsigned)outputArray[12]);
-
-    if (outputArray[12] == 65) {
-        printf("TEST GODKÄNT!\n");
-    } else {
-        printf("TEST MISSLYCKADES!\n");
-        return 1;
-    }
+if (output[4] == 100) {
+    printf("TEST GODKÄNT!\n");
+} else {
+    printf("TEST MISSLYCKADES!\n");
+    return 1;
+}
 
     return 0;
 }

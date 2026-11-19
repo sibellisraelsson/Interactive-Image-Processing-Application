@@ -10,4 +10,11 @@ void box_blur(const uint8_t *input,
     int kernel_size
 );
 
+void sharpen(const uint8_t *input, 
+    uint8_t *output, 
+    int height, 
+    int width,
+    int kernel_size
+);
+
 #endif
