@@ -10,7 +10,8 @@ void run_kernel(
     int width, 
     const int *kernel, 
     int kernel_size,
-    int scale_factor
+    int scale_factor,
+    int absolute_value
 );
 
 #endif

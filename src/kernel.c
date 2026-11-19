@@ -11,7 +11,9 @@ void run_kernel(
     int width,
     const int *kernel,
     int kernel_size,
-    int scale_factor)
+    int scale_factor,
+    int absolute_value
+)
 {
     if (scale_factor == 0) {
         return;
@@ -55,11 +57,15 @@ void run_kernel(
 
             int result = sum / scale_factor;
 
+            if (absolute_value && result < 0) {
+                result = -result;
+            }
+
             if (result < 0)
             {
                 result = 0;
             }
-            else if (result > 255)
+            else if (result > 255) 
             {
                 result = 255;
             }
