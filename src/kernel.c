@@ -1,7 +1,7 @@
 #include "kernel.h"
 
 // Funktion för att applicera en kernel som förflyttar sig över
-// hela bilden och beräknar nya pixelvärden. 
+// hela bilden och beräknar nya pixelvärden.
 void run_kernel(
 
     // Parametrar
@@ -12,10 +12,10 @@ void run_kernel(
     const int *kernel,
     int kernel_size,
     int scale_factor,
-    int absolute_value
-)
+    int absolute_value)
 {
-    if (scale_factor == 0) {
+    if (scale_factor == 0)
+    {
         return;
     }
 
@@ -57,7 +57,8 @@ void run_kernel(
 
             int result = sum / scale_factor;
 
-            if (absolute_value && result < 0) {
+            if (absolute_value && result < 0)
+            {
                 result = -result;
             }
 
@@ -65,7 +66,7 @@ void run_kernel(
             {
                 result = 0;
             }
-            else if (result > 255) 
+            else if (result > 255)
             {
                 result = 255;
             }
