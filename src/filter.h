@@ -3,6 +3,16 @@
 
 #include <stdint.h>
 
+void choose_filter(
+    // Parametrar
+    const uint8_t *input,
+    uint8_t *output,
+    int height,
+    int width,
+    int filter,
+    int kernel_size
+);
+
 void box_blur(const uint8_t *input, 
     uint8_t *output, 
     int height, 

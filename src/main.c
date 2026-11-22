@@ -1,5 +1,6 @@
 #include "dtekv-lib.h"
 #include "kernel.h"
+#include "filter.h"
 
 // Tillfällig avbrottshanterare
 void handle_interrupt(unsigned cause) {

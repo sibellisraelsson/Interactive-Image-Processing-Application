@@ -1,6 +1,37 @@
 #include "kernel.h"
 #include "filter.h"
 
+void choose_filter(
+    // Parametrar
+    const uint8_t *input,
+    uint8_t *output,
+    int height,
+    int width,
+    int filter,
+    int kernel_size)
+{
+    switch(filter) {
+        case 1:
+            box_blur(input, output, height, width, kernel_size);
+            break;
+
+        case 2:
+            sharpen(input, output, height, width, kernel_size);
+            break;
+        
+        case 3:
+            gaussian_blur(input, output, height, width, kernel_size);
+            break;
+        
+        case 4: 
+            edge_detection(input, output, height, width, kernel_size);
+            break;
+        
+        default:
+            break;
+    }
+}
+
 void box_blur(const uint8_t *input, uint8_t *output, int height, int width, int kernel_size)
 {
 

@@ -19,6 +19,14 @@ void run_kernel(
         return;
     }
 
+    if (kernel_size != 3 && kernel_size != 5) {
+        return;
+    }
+
+    if (height < kernel_size || width < kernel_size) {
+        return;
+    }
+
     int rad = kernel_size / 2;
 
     // Kopierar in orginalbilden till outputbilden.
