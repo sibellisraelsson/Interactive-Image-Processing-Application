@@ -20,7 +20,7 @@ void run_kernel(
     }
 
     if (kernel_size != 3 && kernel_size != 5) {
-        return;
+        return
     }
 
     if (height < kernel_size || width < kernel_size) {

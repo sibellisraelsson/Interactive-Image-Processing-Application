@@ -10,6 +10,16 @@ void choose_filter(
     int filter,
     int kernel_size)
 {
+    // Controll filternumber.
+    if (filter < 1 || filter > 4) {
+        return;
+    }
+
+    // Controll kernel size.
+    if (kernel_size != 3 && kernel_size != 5) {
+        return;
+    }
+
     switch(filter) {
         case 1:
             box_blur(input, output, height, width, kernel_size);
@@ -56,20 +66,26 @@ void box_blur(const uint8_t *input, uint8_t *output, int height, int width, int 
 void sharpen(const uint8_t *input, uint8_t *output, int height, int width, int kernel_size)
 {
 
-    // Checkar giltig kernel_size.
-    if (kernel_size != 3)
+    if (kernel_size == 3)
     {
-        return;
-    }
-
-    int scale_factor = 1;
-
-    int sharpen_kernel[9] = {
+        const int sharpen_kernel[9] = {
         0, -1, 0,
         -1, 5, -1,
         0, -1, 0};
 
-    run_kernel(input, output, height, width, sharpen_kernel, kernel_size, scale_factor, 0);
+        run_kernel(input, output, height, width, sharpen_kernel, 3, 1, 0);
+
+    } else if (kernel_size == 5) {
+
+        const int sharpen_kernel[25] = {
+            0, 0, -1, 0, 0,
+            0, -1, -2, -1, 0,
+            -1, -2, 17, -2, -1,
+            0, -1, -2, -1, 0,
+            0, 0, -1, 0, 0};
+
+        run_kernel(input, output, height, width, sharpen_kernel, 5, 1, 0);
+    }
 }
 
 void gaussian_blur(const uint8_t *input, uint8_t *output, int height, int width, int kernel_size)
