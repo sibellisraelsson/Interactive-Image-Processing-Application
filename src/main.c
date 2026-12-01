@@ -2,26 +2,46 @@
 #include "kernel.h"
 #include "filter.h"
 
+#define HEIGHT 64
+#define WIDTH 64
+#define PIXELS (HEIGHT * WIDTH)
+
+static uint8_t input[PIXELS];
+static uint8_t temp_result[PIXELS];
+static uint8_t output[PIXELS];
+
+
 // Tillfällig avbrottshanterare
 void handle_interrupt(unsigned cause) {
     (void)cause;
 }
 
 int main(void) {
-    
-    uint8_t testArray[9] = {
-        10, 20, 30,
-        40, 100, 60,
-        70, 80, 90
-    };
-    
-    int kernelArray[9] = {
-        1, 1, 1,
-        1, 1, 1,
-        1, 1, 1
-    };
 
-    uint8_t outputArray[9];
+    int height;
+    int width;
+    
+    int filter1 = 1;
+    int filter2 = 2;
 
-    run_kernel(testArray, outputArray, 5, 5, kernelArray, 3, 9);
+    int kernel_size1 = 3;
+    int kernel_size2 = 3;
+
+    // 1. Ta emot bilddata och dimmensioner.
+
+    // 2. Kontrollera att bilddimentionerna är gilltiga.
+
+    // 3. Läs filterval och invänta knapptryckningar.
+
+    // 4. Anropa choose_filter() för första filtret.
+
+    // 5. Anropa choose_filter() för eventuellt andra filter filtret.
+
+    // 6. Skicka tillbaka den bearbetade bilden.
+
+
+    choose_filter(input, temp_result, 5, 5, filter1, kernel_size1);
+    choose_filter(temp_result, output, 5, 5, filter2, kernel_size2);
+
+    return 0;
 }
