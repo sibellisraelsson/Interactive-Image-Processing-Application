@@ -1,27 +1,24 @@
-#include "dtekv-lib.h"
 #include "kernel.h"
 #include "filter.h"
+#include "C:\dev\Interactive-Image-Processing-Application\src\imageConverter\image_data.h"
+#define STB_IMAGE_IMPLEMENTATION
+#include "C:\dev\Interactive-Image-Processing-Application\src\imageConverter\stb_image.h"
+#define STB_IMAGE_WRITE_IMPLEMENTATION
+#include "C:\dev\Interactive-Image-Processing-Application\src\imageConverter\stb_image_write.h"
 
 // Tillfällig avbrottshanterare
-void handle_interrupt(unsigned cause) {
+void handle_interrupt(unsigned cause)
+{
     (void)cause;
 }
 
-int main(void) {
-    
-    uint8_t testArray[9] = {
-        10, 20, 30,
-        40, 100, 60,
-        70, 80, 90
-    };
-    
-    int kernelArray[9] = {
-        1, 1, 1,
-        1, 1, 1,
-        1, 1, 1
-    };
+int main(void)
+{
 
-    uint8_t outputArray[9];
+    uint8_t outputData[HEIGHT * WIDTH];
 
-    run_kernel(testArray, outputArray, 5, 5, kernelArray, 3, 9);
+    edge_detection(imageData, outputData, HEIGHT, WIDTH, 3);
+
+    // test
+    stbi_write_png("filtered.png", WIDTH, HEIGHT, 1, outputData, WIDTH);
 }
