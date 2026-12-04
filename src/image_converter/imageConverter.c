@@ -119,7 +119,7 @@ void create_image_data(const uint8_t *image, int height, int width)
     fprintf(hFile, "#define HEIGHT %d\n", height);
     fprintf(hFile, "#define WIDTH %d\n", width);
 
-    fprintf(hFile, "uint8_t imageData[%d] = {\n", width * height);
+    fprintf(hFile, "uint8_t image_data[%d] = {\n", width * height);
 
     for (int i = 0; i < (width * height) - 1; i++)
     {
