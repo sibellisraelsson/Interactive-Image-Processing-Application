@@ -1,6 +1,5 @@
-================================
-  INTERACTIVE IMAGE PROCESSING APPLICATION
-================================
+INTERACTIVE IMAGE PROCESSING APPLICATION
+
 
 1. ABOUT THE PROJECT
 --------------------
