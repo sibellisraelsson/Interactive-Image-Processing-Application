@@ -1,3 +1,4 @@
+/* Based on code provided in Lab 1-3.*/
 #include "dtekv-lib.h"
 
 #define JTAG_UART ((volatile unsigned int*) 0x04000040)

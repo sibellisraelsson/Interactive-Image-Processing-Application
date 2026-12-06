@@ -1,3 +1,9 @@
+/* 
+* Author: Sibell Israelsson
+*
+* The header file for kernel
+*/
+
 #ifndef KERNEL_H
 #define KERNEL_H
 

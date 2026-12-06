@@ -1,10 +1,15 @@
+/* 
+* Author: Sibell Israelsson
+*
+* The header file for filter
+*/
+
 #ifndef FILTER_H
 #define FILTER_H
 
 #include <stdint.h>
 
 void choose_filter(
-    // Parametrar
     const uint8_t *input,
     uint8_t *output,
     int height,

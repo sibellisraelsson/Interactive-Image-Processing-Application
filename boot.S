@@ -1,3 +1,4 @@
+# Based on code provided in Lab 1-3.
 .data
 .align 2
 welcome_msg: .asciz "================================================\n===== RISC-V Boot-Up Process Now Complete ======\n================================================\n"

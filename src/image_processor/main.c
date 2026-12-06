@@ -1,3 +1,11 @@
+/* 
+* Author: Sibell Israelsson, Matilda Skjönsberg
+*
+* Handles inputs from the DTEK-V board's switches and buttons.
+* Manages which filter to be selected, kernel sizes, resetting the image and storage of the processed image in SDRAM
+*
+*/
+
 #include "kernel.h"
 #include "filter.h"
 #include "/afs/kth.se/home/s/k/skjo/Projekt/ImProcessor/image_data.h"
@@ -17,7 +25,7 @@ const int IMAGE_WIDTH = WIDTH;
 uint8_t image[HEIGHT * WIDTH];
 uint8_t output_data[HEIGHT * WIDTH];
 
-// Tillfällig avbrottshanterare
+/* Placeholder for interrupt-handler*/
 void handle_interrupt(unsigned cause)
 {
     (void)cause;
@@ -28,6 +36,8 @@ Return value: the ten least significant bits of the return value should contain 
 the switches. SW1 corresponds to the least significant bit. All other bits of the return
 value must be zero.
 */
+
+/* Reads the current state of the switches on the board */
 int get_sw(void)
 {
     volatile int *p = (volatile int *)0x04000010;
@@ -35,16 +45,14 @@ int get_sw(void)
     return 1023 & switches;
 }
 
-/*
-When button is not pressed, it will return 0.
-*/
+/* When button is not pressed, it will return 0. */
 int get_btn(void)
 {
     volatile int *p = (volatile int *)0x040000d0;
     return 1 & *p; // vad betyder det om lsb är 1 eller 0?
 }
 
-// put selected filter in queue
+/* Put selected filter in queue */
 void queue_filter(int filter_index)
 {
     if (current_queue_size >= QUEUESIZE)
@@ -53,7 +61,7 @@ void queue_filter(int filter_index)
     current_queue_size++;
 }
 
-// put selected size in size_queue
+/* Put selected size in size_queue */
 void queue_size(int size)
 {
     if ((current_queue_size >= QUEUESIZE) | (current_queue_size <= 0))
@@ -73,7 +81,7 @@ void overwrite_image_data(uint8_t image[], uint8_t data[])
     }
 }
 
-// detect if a switch is flipped
+/* Detect if a switch is flipped */
 bool detect_edge(int *previous, int current)
 {
     if (current != *previous)
@@ -86,7 +94,7 @@ bool detect_edge(int *previous, int current)
 
 int main(void)
 {
-    // control the size of the input data
+    /* Control the size of the input data */
     if ((HEIGHT > MAX_LENGTH) || (WIDTH > MAX_LENGTH))
     {
         print("Image too large!\n");
@@ -97,7 +105,7 @@ int main(void)
 
     overwrite_image_data(image, image_data);
 
-    // set switches previous values according to their starting postitions
+    /* Set switches previous values according to their starting postitions */
     int switches = get_sw();
     int previous_btn = get_btn();
     int current_state;
@@ -120,14 +128,14 @@ int main(void)
         current_size = switches >> 9;
         current_reset = (switches >> 8) & 1;
 
-        // detect if reset switch is flipped and reset if it is
+        /* Detect if reset switch is flipped and reset if it is */
         if (detect_edge(&previous_reset, current_reset))
         {
             overwrite_image_data(image, image_data);
             print("Image reset to original!\n");
         }
 
-        // detect if the kernel size switch is flipped
+        /* Detect if the kernel size switch is flipped */
         if (detect_edge(&previous_size, current_size))
         {
             if (current_size == 0)
@@ -136,7 +144,7 @@ int main(void)
                 print("Selected kernel size 5!\n");
         }
 
-        // detect if any of the filter switches flip and queue filter if so
+        /* Detect if any of the filter switches flip and queue filter if so */
         for (int i = 1; i < 5; i++)
         {
             current_state = switches & 1;
@@ -148,7 +156,7 @@ int main(void)
             switches = switches >> 1;
         }
 
-        // apply any queued filters to image in order
+        /* Apply any queued filters to image in order */
         if (current_queue_size > 0)
         {
             for (int i = 0; i < current_queue_size; i++)
@@ -179,7 +187,7 @@ int main(void)
             current_queue_size = 0;
         }
 
-        // save modified image to sdram if button is pushed
+        /* Save modified image to sdram if button is pushed */
         current_btn = get_btn();
 
         if ((current_btn != 0) && (previous_btn == 0))

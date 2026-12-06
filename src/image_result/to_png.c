@@ -1,4 +1,10 @@
-
+/*
+* Author: Matilda Skjönsberg
+*
+* Reads and converts data from binary file to a PNG image.
+*
+* External library: stb_image_write.h.
+*/
 #include <stdio.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -7,6 +13,7 @@
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include "stb-image_write.h"
 
+/* Converting to PNG from binary image data. */
 int main(void)
 {
     uint8_t *image = malloc(WIDTH * HEIGHT * sizeof(uint8_t));

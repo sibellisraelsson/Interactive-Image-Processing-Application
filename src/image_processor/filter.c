@@ -1,8 +1,16 @@
+/* 
+* Author: Sibell Israelsson
+*
+* Implements four image processing filters. Allowing the
+* kernelsizes 3x3 and 5x5. Each filter uses the function
+* run_kernel to process the image.
+*/
+
 #include "kernel.h"
 #include "filter.h"
 
+/* Selects and applies a filter */
 void choose_filter(
-    // Parametrar
     const uint8_t *input,
     uint8_t *output,
     int height,
@@ -10,16 +18,17 @@ void choose_filter(
     int filter,
     int kernel_size)
 {
-    // Controll filternumber.
+    /* Controll filternumber */
     if (filter < 1 || filter > 4) {
         return;
     }
 
-    // Controll kernel size.
+    /* Controll kernel size */
     if (kernel_size != 3 && kernel_size != 5) {
         return;
     }
 
+    /* Applies a selected filter */
     switch(filter) {
         case 1:
             box_blur(input, output, height, width, kernel_size);
@@ -42,10 +51,11 @@ void choose_filter(
     }
 }
 
+/* The image blurs by kerneloperations */
 void box_blur(const uint8_t *input, uint8_t *output, int height, int width, int kernel_size)
 {
 
-    // Checkar giltig kernel_size.
+    /* Checkar giltig kernel_size */
     if (kernel_size != 3 && kernel_size != 5)
     {
         return;
@@ -63,6 +73,7 @@ void box_blur(const uint8_t *input, uint8_t *output, int height, int width, int 
     run_kernel(input, output, height, width, box_blur_kernel, kernel_size, scale_factor, 0);
 }
 
+/* The image sharpens by kernel operations */
 void sharpen(const uint8_t *input, uint8_t *output, int height, int width, int kernel_size)
 {
 
@@ -88,6 +99,7 @@ void sharpen(const uint8_t *input, uint8_t *output, int height, int width, int k
     }
 }
 
+/* The image blurs following gaussian pattern by kernel perations */
 void gaussian_blur(const uint8_t *input, uint8_t *output, int height, int width, int kernel_size)
 {
 
@@ -115,6 +127,7 @@ void gaussian_blur(const uint8_t *input, uint8_t *output, int height, int width,
     }
 }
 
+/* Changes in pixel intensity higlights edges */
 void edge_detection(const uint8_t *input, uint8_t *output, int height, int width, int kernel_size)
 {
 

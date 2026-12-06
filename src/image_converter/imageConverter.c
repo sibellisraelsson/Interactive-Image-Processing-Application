@@ -1,3 +1,12 @@
+/*
+* Author: Matilda Skjönsberg
+*
+* Converts a color image to grayscale, resize it if nessecary
+* and generates a header file containing pixel values. 
+*
+* Using libraries stb_image.h and stb_image_write.h.
+*/
+
 #include <stdio.h>
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
@@ -12,7 +21,7 @@ int src_height;
 int channels;
 int const MAXLENGTH = 1280;
 
-// takes a pixel's 3 RGB values and returns one corresponding grayscale uint8_t
+/* Takes a pixel's 3 RGB values and returns one corresponding grayscale uint8_t */ 
 uint8_t to_gray(const uint8_t *image, int x, int y)
 {
     int rgb_index = (y * src_width + x) * 3;
@@ -25,7 +34,7 @@ uint8_t to_gray(const uint8_t *image, int x, int y)
     return gray;
 }
 
-// takes an RGB array and returns a grayscale array of that image
+/* Takes an RGB array and returns a grayscale array of that image*/
 uint8_t *grayscale(const uint8_t *image)
 {
     uint8_t *gray_image = malloc(src_width * src_height * sizeof(uint8_t));
@@ -46,7 +55,7 @@ uint8_t *grayscale(const uint8_t *image)
     return gray_image;
 }
 
-// returns resized width
+/* Returns resized hight */
 int get_height()
 {
     float scale_x = (float)MAXLENGTH / src_width;
@@ -57,7 +66,7 @@ int get_height()
     return src_height * scale;
 }
 
-// returns resized width
+/* Returns resized width */
 int get_width()
 {
     float scale_x = (float)MAXLENGTH / src_width;
@@ -68,19 +77,19 @@ int get_width()
     return src_width * scale;
 }
 
-// returns corresponding pixel X from original image
+/* Returns corresponding pixel X from original image */
 int get_src_x(int x)
 {
     return x * src_width / get_width();
 }
 
-// returns corresponding pixel Y from original image
+/* Returns corresponding pixel Y from original image */
 int get_src_y(int y)
 {
     return y * src_height / get_height();
 }
 
-// takes grayscale image and returns a compressed version
+/* Takes grayscale image and returns a compressed version */
 uint8_t *rescale(const uint8_t *image)
 {
     int new_height = get_height();
@@ -105,6 +114,7 @@ uint8_t *rescale(const uint8_t *image)
     return resized_image;
 }
 
+/* Creates a header file containing pixel values and correct dimension */
 void create_image_data(const uint8_t *image, int height, int width)
 {
     FILE *hFile = fopen("image_data.h", "w");
@@ -131,6 +141,7 @@ void create_image_data(const uint8_t *image, int height, int width)
     fclose(hFile);
 }
 
+/* Loads, convers and export an image */
 int main(void)
 {
 
@@ -138,7 +149,7 @@ int main(void)
     uint8_t *image_to_save;
     uint8_t *gray_image;
 
-    // load image with stbi library
+    /* Load image with stbi library */
     unsigned char *image = stbi_load(
         "forest.jpg",
         &src_width,
@@ -152,7 +163,7 @@ int main(void)
         return 1;
     }
 
-    // turns pixel array into a grayscaled pixel array
+    /* Turns pixel array into a grayscaled pixel array */
     gray_image = grayscale(image);
 
     if (gray_image == NULL)
@@ -162,7 +173,7 @@ int main(void)
         return 1;
     }
 
-    // compresses pixel array if too large
+    /* Compresses pixel array if too large */
     if (src_height > MAXLENGTH || src_width > MAXLENGTH)
     {
         image_to_save = rescale(gray_image);
@@ -187,10 +198,10 @@ int main(void)
         image_to_save = gray_image;
     }
 
-    // creates an .h file with the pixel array and variables HEIGHT, WIDTH
+    /* Creates an .h file with the pixel array and variables HEIGHT, WIDTH */
     create_image_data(image_to_save, final_height, final_width);
 
-    // test conversion
+    /* Test conversion */
     int success = stbi_write_png(
         "test.png",
         final_width,
@@ -207,7 +218,7 @@ int main(void)
     {
         printf("Image was saved as test.png\n");
     }
-    // end of test
+    /* end of test */ 
 
     stbi_image_free(image);
     free(image_to_save);

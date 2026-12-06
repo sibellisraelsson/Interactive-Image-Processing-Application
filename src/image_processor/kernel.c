@@ -1,7 +1,10 @@
+
 #include "kernel.h"
 
 // Funktion för att applicera en kernel som förflyttar sig över
 // hela bilden och beräknar nya pixelvärden.
+
+/* Applies a kernel that moves throughout the picture and calculates new pixel values */
 void run_kernel(
 
     // Parametrar
@@ -29,13 +32,13 @@ void run_kernel(
 
     int rad = kernel_size / 2;
 
-    // Kopierar in orginalbilden till outputbilden.
+    // Copying original picture to outputpicture...
     for (int i = 0; i < height * width; i++)
     {
         output[i] = input[i];
     }
 
-    // Går igenom innersta pixlarna, dvs utan kanter.
+    // Iterating through inner pixels...
     for (int y = rad; y < height - rad; y++)
     {
 
