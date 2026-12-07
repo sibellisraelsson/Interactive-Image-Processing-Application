@@ -105,7 +105,24 @@ int main(void)
 
     overwrite_image_data(image, image_data);
 
-    /* Set switches previous values according to their starting postitions */
+
+    print("==================================================\n");
+    print("Hello! This is a interactive image processor.\n");
+    print("This is what you can do:\n");
+
+    print("==================================================\n");
+
+    print("[SWITCH 9]  Flips beteende kernel sizes 3x3 and 5x5 and selects it\n");
+    print("[SWITCHES 0-4]  Applies different filters onto your image
+                (0: box blur, 1: sharpen,
+                 2: Gaussian blur, 3: edge detection)\n");
+    print("[SWITCH 8]  Reset your image\n");
+    print("[LOWER BUTTON]  Save the result by pressing the lower button\n");
+
+    print("==================================================\n");
+
+    // set switches previous values according to their starting postitions
+
     int switches = get_sw();
     int previous_btn = get_btn();
     int current_state;
@@ -197,6 +214,7 @@ int main(void)
                 sdram[i] = image[i];
             }
             print("Image saved to sdram!\n");
+            print("Use command 'dtekv download <file> <address> <size>' to download the binary result. \n");
         }
         previous_btn = current_btn;
     }
