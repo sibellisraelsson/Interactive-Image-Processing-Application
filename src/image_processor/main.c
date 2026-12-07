@@ -112,10 +112,10 @@ int main(void)
 
     print("==================================================\n");
 
-    print("[SWITCH 9]  Flips beteende kernel sizes 3x3 and 5x5 and selects it\n");
-    print("[SWITCHES 0-4]  Applies different filters onto your image
-                (0: box blur, 1: sharpen,
-                 2: Gaussian blur, 3: edge detection)\n");
+    print("[SWITCH 9]  Flips between kernel sizes 3x3 and 5x5 and selects it\n");
+    print("[SWITCHES 0-3]  Applies different filters onto your image "
+                " (0: box blur, 1: sharpen, "
+                " 2: Gaussian blur, 3: edge detection)\n");
     print("[SWITCH 8]  Reset your image\n");
     print("[LOWER BUTTON]  Save the result by pressing the lower button\n");
 
@@ -214,7 +214,7 @@ int main(void)
                 sdram[i] = image[i];
             }
             print("Image saved to sdram!\n");
-            print("Use command 'dtekv download <file> <address> <size>' to download the binary result. \n");
+            print("Use command 'dtekv-download <file> <address> <size>' to download the binary result. \n");
         }
         previous_btn = current_btn;
     }

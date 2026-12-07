@@ -49,7 +49,7 @@ HOW TO RUN:
 Make sure you are standing in the "image_converter" folder.
 
 1. Compile the "imageConverter.c" file:
-  gcc imageConverter.c
+  gcc imageConverter.c -lm
 2. Run the a.out file that will appear in the same folder.
 3. Copy the image_data.h file to the image_processor folder with the following command: 
   cp image_data.h ../image_processor/
@@ -65,7 +65,7 @@ This way, only the boards source files are built.
 8. Open a new terminal and make sure you are standing in the image_result folder. Here, run this command:
   dtekv-download output.bin 0x100000 1004800 (the array length may vary, but with our picture this is the accurate size).
 9. Compile to_png.c:
-  gcc to_png.c -o to_png
+  gcc to_png.c -o to_png -lm
 10. Run to_png.c:
   ./to_png
 
