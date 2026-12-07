@@ -49,25 +49,45 @@ HOW TO RUN:
 Make sure you are standing in the "image_converter" folder.
 
 1. Compile the "imageConverter.c" file:
-  gcc imageConverter.c -lm
-2. Run the a.out file that will appear in the same folder.
+
+        gcc imageConverter.c -lm
+
+2. Run the a.out file that will appear in the same folder:
+    
+        ./a.out
+
 3. Copy the image_data.h file to the image_processor folder with the following command: 
-  cp image_data.h ../image_processor/
-  head -n 4 ../image_processor/image_data.h
+  
+        cp image_data.h ../image_processor/
+
+        head -n 4 ../image_processor/image_data.h
+
 4. For this next step. Make sure you are standing in the head-folder since you will now run:
-  make -B main.bin SOURCES="boot.S dtekv-lib.c src/image_processor/main.c src/image_processor/filter.c src/image_processor/kernel.c"
-This way, only the boards source files are built.
+  
+       make -B main.bin SOURCES="boot.S dtekv-lib.c src/image_processor/main.c src/image_processor/filter.c src/image_processor/kernel.c"
+
+      This way, only the boards source files are built.
+
 5. Boot up the board with:
-  dtekv-run main.bin
+          
+          dtekv-run main.bin
   (In some cases the board wont connect, try: jtagd --user-start)
+  
 6. Apply desired filters (for further detailed instructions look further up in this document)
+
 7. Save the results and press Ctrl+C in the terminal running dtekv-run.
 8. Open a new terminal and make sure you are standing in the image_result folder. Here, run this command:
-  dtekv-download output.bin 0x100000 1004800 (the array length may vary, but with our picture this is the accurate size).
+            
+        dtekv-download output.bin 0x100000 1004800 
+  
+  (the array length may vary, but with our picture this is the accurate size).
+
 9. Compile to_png.c:
-  gcc to_png.c -o to_png -lm
+  
+        gcc to_png.c -o to_png
 10. Run to_png.c:
-  ./to_png
+  
+        ./to_png
 
 
 
