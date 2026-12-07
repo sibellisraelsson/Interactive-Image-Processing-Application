@@ -1,8 +1,9 @@
-
+/*
+* Author: Sibell Israelsson
+*
+*/
 #include "kernel.h"
 
-// Funktion för att applicera en kernel som förflyttar sig över
-// hela bilden och beräknar nya pixelvärden.
 
 /* Applies a kernel that moves throughout the picture and calculates new pixel values */
 void run_kernel(
@@ -23,7 +24,7 @@ void run_kernel(
     }
 
     if (kernel_size != 3 && kernel_size != 5) {
-        return
+        return;
     }
 
     if (height < kernel_size || width < kernel_size) {
@@ -32,13 +33,13 @@ void run_kernel(
 
     int rad = kernel_size / 2;
 
-    // Copying original picture to outputpicture...
+    /* Copying original picture to output picture */
     for (int i = 0; i < height * width; i++)
     {
         output[i] = input[i];
     }
 
-    // Iterating through inner pixels...
+    /* Iterating through inner pixels. */
     for (int y = rad; y < height - rad; y++)
     {
 

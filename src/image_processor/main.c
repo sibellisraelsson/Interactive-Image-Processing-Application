@@ -8,7 +8,7 @@
 
 #include "kernel.h"
 #include "filter.h"
-#include "/afs/kth.se/home/s/k/skjo/Projekt/ImProcessor/image_data.h"
+#include "image_data.h"
 #include <stdio.h>
 #include <stdbool.h>
 extern void print(const char *);

@@ -9,17 +9,17 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
-#include "/home/s/k/skjo/Projekt/ImProcessor/image_data.h"
+#include "../image_processor/image_data.h"
 #define STB_IMAGE_WRITE_IMPLEMENTATION
-#include "stb-image_write.h"
+#include "../stb-image_write.h"
 
 /* Converting to PNG from binary image data. */
 int main(void)
 {
     uint8_t *image = malloc(WIDTH * HEIGHT * sizeof(uint8_t));
 
-    FILE *image_file = fopen("/home/s/k/skjo/Projekt/Result/output.bin", "rb");
-    if (file == NULL)
+    FILE *image_file = fopen("output.bin", "rb");
+    if (image_file == NULL)
     {
         printf("Could not allocate memory\n");
         return 1;
