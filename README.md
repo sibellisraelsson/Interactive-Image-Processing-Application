@@ -95,25 +95,41 @@ Make sure you are standing in the "image_converter" folder.
 ```text
 Interactive-Image-Processing-Application/
 │
-└── src/
-    │
-    ├── image_converter/
-    │   ├── imageConverter.c
-    │   ├── stb_image.h
-    │   └── stb_image_write.h
-    │
-    ├── image_processor/
-    │   ├── filter.c
-    │   ├── filter.h
-    │   ├── kernel.c
-    │   ├── kernel.h
-    │   └── main.c
-    │
-    └── image_result/
-        ├── to_png.c
-        └── stb_image_write.h
-
+├── src/
+│   ├── image_converter/
+│   │   ├── imageConverter.c
+│   │   ├── stb_image.h
+│   │   └── stb_image_write.h
+│   │
+│   ├── image_processor/
+│   │   ├── filter.c
+│   │   ├── filter.h
+│   │   ├── kernel.c
+│   │   ├── kernel.h
+│   │   └── main.c
+│   │
+│   ├── image_result/
+│   │   ├── to_png.c
+│   │   └── stb_image_write.h
+│   │
+│   └── stb-image_write.h
+│
+├── tests/
+├── Makefile
+├── boot.S
+├── dtekv-lib.c
+├── dtekv-lib.h
+├── dtekv-script.lds
+├── softfloat.a
+├── COPYING
+├── .gitignore
+├── README.txt
+└── README.md
 ```
+
+The `src/` directory contains the application source code,
+while the root directory contains the build configuration
+and supporting files for the DTEK-V platform.
 
 ## AUTHORS
 
