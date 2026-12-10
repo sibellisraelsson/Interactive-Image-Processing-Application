@@ -1,7 +1,7 @@
-# Exclude third-party libraries from language statistics
-stb_image.h linguist-vendored=true
-stb_image_write.h linguist-vendored=true
-stb-image_write.h linguist-vendored=true
+# Exclude third-party libraries
+stb_image.h linguist-vendored=true linguist-detectable=false
+stb_image_write.h linguist-vendored=true linguist-detectable=false
+stb-image_write.h linguist-vendored=true linguist-detectable=false
 
 # Identify C source and header files
 *.c linguist-language=C
